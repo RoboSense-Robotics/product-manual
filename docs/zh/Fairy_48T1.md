@@ -420,11 +420,11 @@ Fairy 配件清单如表 4 所示，清单仅供参考。
 ![](../assets/fairy48t1/3.2-1.jpg){: .manual-img--xl }
 <p align="center" style="font-size: 0.9em; color: gray;">图 6 激光雷达结构安装示意图</p>
 
-1. **螺钉规格**：
+1. **螺钉规格**
 
     - GB/T70.1，M4×6，内六角圆柱头，不锈钢，强度等级A2-70；
 
-2. **安装及定位方式**：
+2. **安装及定位方式**
 
     - 支架与雷达定位如图所示；推荐采用雷达底部定位柱方式进行定位；
     - 底部支架建议在 3 个安装孔附近使用小凸台与雷达配合，凸台整体平面度要求 0.15 mm 以内；
@@ -439,7 +439,7 @@ Fairy 配件清单如表 4 所示，清单仅供参考。
     ![](../assets/fairy48t1/3.2-2.jpg){: .manual-img--xl }
     <p align="center" style="font-size: 0.9em; color: gray;">图 7 激光雷达底部定位孔及螺钉孔示意图</p>
 
-3. **支架刚度和强度要求**：
+3. **支架刚度和强度要求**
 
     固定支架需有较好的刚性用于安装固定激光雷达，并在各种工况下保持激光雷达处于一个稳定的状态，设计要求如下：
 
@@ -808,7 +808,7 @@ Fairy 网络参数可配置，出厂默认采用固定 IP 和端口号模式，�
 ![](../assets/fairy48t1/3.4-2.jpg){: .manual-img--xl }
 <p align="center" style="font-size: 0.9em; color: gray;">图 11 解析 ARP 报文</p>
 
-3. 如图 11 所示，Source 列中的 SutengIn 字样为激光雷达的信息源，提示 192.168.1.200 为 Source IP，即为激光雷达 IP，再请求访问 192.168.1.102，即为 PC IP。如若本地 IP 非请求访问的 IP，则需配置 PC 的本地 IP 为 192.168.1.102，详情操作见步骤 3); 如若可以正常访问，则跳转至步骤 4);
+3. 如图 11 所示，Source 列中的 SutengIn 字样为激光雷达的信息源，提示 192.168.1.200 为 Source IP，即为激光雷达 IP，再请求访问 192.168.1.102，即为 PC IP。如若本地 IP 非请求访问的 IP，则需配置 PC 的本地 IP 为 192.168.1.102，详情操作见步骤 3; 如若可以正常访问，则跳转至步骤 4;
 
 **3. 配置 PC 的本地 IP**
 
@@ -842,7 +842,7 @@ Fairy 支持通过网页端对产品进行参数设定、运行信息/状态查�
 
 Fairy Web 地址跟随 Device IP 变化而变化，出厂默认 Device IP 为 192.168.1.200，若用户更改过 Device IP，则 Web 地址变更为新设定的 IP 地址。
 
-#### 4.2.2 访问Web端
+#### 4.2.2 访问 Web 端
 
 产品按照要求连接及正确配置完成后, 使用连接激光雷达的电脑浏览器访问产品 IP 地址（默认 Device IP : 192.168.1.200）进入激光雷达 Web 首页，首页默认为“Device”栏。
 
@@ -1023,13 +1023,13 @@ I/O 类型：产品输出，电脑解析。
 </table>
 
 !!! tip "提示说明"
-    定义的时间戳用来记录系统的时间，分辨率为 1 us。
+    定义的时间戳用来记录系统的时间，分辨率为 1 us
 
 ##### 4.4.2.2 数据块区间
 
-如表 11 所示，数据块区间 Data block 是 MSOP 包中传感器测量值部分，共 1184 bytes。它由 8 个 Data block 组成，每个 block 长度为 148 bytes。
+如表 11 所示，数据块区间 Data block 是 MSOP 包中传感器测量值部分，共 1184 bytes。它由 8 个 Data block 组成，每个 block 长度为 148 bytes
 
-Data block 中 148 bytes 的空间包括：2 bytes 的标志位，使用 0xffee 表示；2 bytes 的 Azimuth，表示水平旋转角度信息，每个角度信息对应着 48 个的 channel data。
+Data block 中 148 bytes 的空间包括：2 bytes 的标志位，使用 0xffee 表示；2 bytes 的 Azimuth，表示水平旋转角度信息，每个角度信息对应着 48 个的 channel data
 
 <p class="manual-table-caption">表 11 Data Block 数据包定义</p>
 
@@ -1137,7 +1137,7 @@ Data block 中 148 bytes 的空间包括：2 bytes 的标志位，使用 0xffee 
 </table>
 
 !!! tip "提示说明"
-    Distance 是 2 bytes，分辨率为 0.5 cm。
+    Distance 是 2 bytes，分辨率为 0.5 cm
 
 ![](../assets/fairy48t1/4.4.2.jpg){: .manual-img--xl }
 <p align="center" style="font-size: 0.9em; color: gray;">图 14 MSOP 包示意图</p>
@@ -1811,13 +1811,13 @@ IMU 输出的为产品内部 IMU 的姿态信息，可用于客户产品外参�
 ![](../assets/fairy48t1/A.1.jpg){: .manual-img--xl }
 <p align="center" style="font-size: 0.9em; color: gray;">图 15 Web 端首页信息</p>
 
-1. Top Board Firmware Version 为主板固件版本；
-2. Bottom Board Firmware Version 为底板固件版本；
-3. Software Version 为软件版本；
-4. Motor Version 为电机版本；
-5. S/N 为产品序列号；
-6. Mac Address 为 MAC 地址；
-7. Model 为产品名称。
+1. Top Board Firmware Version 为主板固件版本
+2. Bottom Board Firmware Version 为底板固件版本
+3. Software Version 为软件版本
+4. Motor Version 为电机版本
+5. S/N 为产品序列号
+6. Mac Address 为 MAC 地址
+7. Model 为产品名称
 
 ### A.2 产品参数设定
 
@@ -1855,9 +1855,9 @@ IMU 输出的为产品内部 IMU 的姿态信息，可用于客户产品外参�
 ![](../assets/fairy48t1/A.2.2.jpg){: .manual-img--xl }
 <p align="center" style="font-size: 0.9em; color: gray;">图 17 高级功能设定</p>
 
-1. 可下拉“Reflectivity Enhancement”选择 OFF（默认）和 ON 来确定是否开启反射率增强的功能；
-2. 可下拉“Trail Filter Level”选择 1/2/3/4（默认）/5/6/7 来确认拖点过滤等级；
-3. 可更改设备帧起始空洞角度偏移 Frame Start Angle，取值范围为 0~360 Degree;
+1. 可下拉“Reflectivity Enhancement”选择 OFF（默认）和 ON 来确定是否开启反射率增强的功能
+2. 可下拉“Trail Filter Level”选择 1/2/3/4（默认）/5/6/7 来确认拖点过滤等级
+3. 可更改设备帧起始空洞角度偏移 Frame Start Angle，取值范围为 0~360 Degree
 
 #### A.2.3 Angle Pulse Setting
 
@@ -1866,12 +1866,12 @@ IMU 输出的为产品内部 IMU 的姿态信息，可用于客户产品外参�
 ![](../assets/fairy48t1/A.2.3.jpg){: .manual-img--xl }
 <p align="center" style="font-size: 0.9em; color: gray;">图 18 高级功能设定</p>
 
-1. **Trigger Mode**：起始角模式有两种，模式 1 为起始脉宽增加 25%，模式 2 为起始脉宽不增加（默认）；  
-2. **Group**：此栏为对应 SYNC OUT 组，Fairy 内含 SYNC OUT1；  
-3. **Pulse Trigger Switch**：开启/关闭触发功能，当 Pulse Trigger Switch 勾选“ON”开启后选项为可编辑状态，关闭时为灰色不可编辑状态；  
-4. **Pulse Start Angle**：可设置对应的起始角，输入值需为整数；  
-5. **Pulse Width**：可设置对应的脉宽；  
-6. **Pulse Step**：可设置对应的步距，输入值需为浮点数，保留 1 位小数。
+1. **Trigger Mode**：起始角模式有两种，模式 1 为起始脉宽增加 25%，模式 2 为起始脉宽不增加（默认）
+2. **Group**：此栏为对应 SYNC OUT 组，Fairy 内含 SYNC OUT1
+3. **Pulse Trigger Switch**：开启/关闭触发功能，当 Pulse Trigger Switch 勾选“ON”开启后选项为可编辑状态，关闭时为灰色不可编辑状态
+4. **Pulse Start Angle**：可设置对应的起始角，输入值需为整数 
+5. **Pulse Width**：可设置对应的脉宽 
+6. **Pulse Step**：可设置对应的步距，输入值需为浮点数，保留 1 位小数
 
 !!! tip "提示说明"
     1. Device IP 和 Destination IP 需在同一网段，否则可能会导致无法正常连接
@@ -1880,22 +1880,22 @@ IMU 输出的为产品内部 IMU 的姿态信息，可用于客户产品外参�
 
 ### A.3 产品诊断/运行状态
 
-此页可实时查看激光雷达运行状态，包括电压、电流、实时转速、运行时长及温度等信息，如图 18 所示：
+此页可实时查看激光雷达运行状态，包括电压、电流、实时转速、运行时长及温度等信息，如图 19 所示：
 
 ![](../assets/fairy48t1/A.3.jpg){: .manual-img--xl }
 <p align="center" style="font-size: 0.9em; color: gray;">图 19 Web 端运行状态/故障诊断</p>
 
-1.  用户可查看 Machine Temperature 获取当前产品运行温度；
-2.  用户可查看 RPM 获取产品当前实时转速信息；
-3.  用户可查看 Phase 获取产品当前旋转相位；
-4.  Laser Status 有“On”（默认）和“Off”两种状态，用户设置 Standby 模式时为“Off”；
-5.  用户可查看 Time Sync Mode 获取激光雷达的时间同步模式；
-6.  用户可查看 Time Sync Data 获取激光雷达的时间同步数据；
-7.  用户可查看 PPP Status 获取 PPS 状态；
-8.  用户可查看 GPRMC Status 获取 GPRMC 状态；
-9.  用户可查看 Time Sync Status 获取当前时间同步状态，Lock 表示已成功锁定，Unlock 表示时间同步尚未成功；
-10. 用户可查看 Startup Times 获取当前产品总启动次数，每断电重启后会累加一次；
-11. 用户可查看 Elapsed time 获取产品总运行时间和产品在各温度下累计工作时间。
+1.  用户可查看 Machine Temperature 获取当前产品运行温度
+2.  用户可查看 RPM 获取产品当前实时转速信息
+3.  用户可查看 Phase 获取产品当前旋转相位
+4.  Laser Status 有“On”（默认）和“Off”两种状态，用户设置 Standby 模式时为“Off”
+5.  用户可查看 Time Sync Mode 获取激光雷达的时间同步模式
+6.  用户可查看 Time Sync Data 获取激光雷达的时间同步数据
+7.  用户可查看 PPP Status 获取 PPS 状态
+8.  用户可查看 GPRMC Status 获取 GPRMC 状态
+9.  用户可查看 Time Sync Status 获取当前时间同步状态，Lock 表示已成功锁定，Unlock 表示时间同步尚未成功
+10. 用户可查看 Startup Times 获取当前产品总启动次数，每断电重启后会累加一次
+11. 用户可查看 Elapsed time 获取产品总运行时间和产品在各温度下累计工作时间
 
 !!! tip "提示说明"
     1. 本页刷新频率为 5 秒
