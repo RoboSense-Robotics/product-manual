@@ -24,11 +24,8 @@ Airy 结构图如图 1 所示。
 主要包括以下结构：
 
 1. **防护罩**：激光雷达发射激光束和接收到的激光回波都需透过弧形特制防护罩，因此在激光发散的 FOV 范围内，严禁遮挡。
-
 2. **航空插头**：激光雷达本体通过航插头与航插线连接，实现供电和数据传输的功能。
-
 3. **定位孔**：用于支撑、固定激光雷达与支架之间的位置和方向，可提高安装效率与精度。
-
 4. **M3螺钉安装孔**：用于激光雷达与安装支架间的固定，通过 M3 螺丝进行锁紧。
 
 ### 2.3 FOV 分布
@@ -162,7 +159,8 @@ z = r\sin(\omega) + Z
 \end{cases}
 $$
 
-其中：
+其中
+
 - $r$ 为实测距离
 - $\omega$ 为激光的垂直角度
 - $\alpha$ 为激光的水平旋转角度
@@ -244,6 +242,7 @@ Airy 激光雷达 GPS 接口电平协议为 **RS232** 电平标准，详情参�
 
 <p class="manual-table-caption">表3 产品授时引脚定义</p>
 
+<div class="manual-table-scroll-wrap">
 <table class="packet-def-table timing-pin-table">
   <thead>
     <tr>
@@ -263,14 +262,13 @@ Airy 激光雷达 GPS 接口电平协议为 **RS232** 电平标准，详情参�
     </tr>
   </tbody>
 </table>
+</div>
 
 外接的 GPS 模块需要设置输出串口的波特率为 **9600 bps**，数据位 **8 bits**，无校验位，停止位 **1 bit**。Airy 只读取 GPS 模块发出的 GPRMC 格式的数据，其标准格式如下：
 
 ```
 $GPRMC,<1>,<2>,<3>,<4>,<5>,<6>,<7>,<8>,<9>,<10>,<11>,<12>*hh
 ```
-
-字段说明：
 
 - `<1>` UTC 时间
 - `<2>` 定位状态，A=有效定位，V=无效定位
@@ -287,7 +285,7 @@ $GPRMC,<1>,<2>,<3>,<4>,<5>,<6>,<7>,<8>,<9>,<10>,<11>,<12>*hh
 
 `*` 后 hh 为到 `*` 所有字符的异或和
 
-!!! tip "提示"
+!!! tip
     1. Airy 航插线上面的 GPS REC 接口规格为 SM2.54 插头，引脚定义如图 8 所示
     2. 1 PPS 脉冲的发送时间间隔需控制在 $1 s \pm 200 \mu s$ 内
     3. GPRMC 消息中状态位必须在 A 有效的情况才允许进行时间同步授时
@@ -399,11 +397,11 @@ Airy 出货配件清单如表 4 所示，清单仅供参考。
 ![](../assets/airy/3.2-1.jpg){: .manual-img--xl }
 <p align="center" style="font-size: 0.9em; color: gray;">图5 激光雷达结构安装示意图</p>
 
-**1. 螺丝规格：**
+**1. 螺丝规格**
 
 - GB/T70.1，M3×8，内六角杯头，强度等级10.9，带耐落
 
-**2. 安装要求：**
+**2. 安装要求**
 
 - 安装面平面度应优于 0.15 mm
 - 底面用 3 个 M3 螺钉安装，出安装面 4~5 mm，推荐锁紧扭矩 $13 \pm 1$ kgf·cm
@@ -414,12 +412,12 @@ Airy 出货配件清单如表 4 所示，清单仅供参考。
 ![](../assets/airy/3.2-2.jpg){: .manual-img--xl }
 <p align="center" style="font-size: 0.9em; color: gray;">图6 激光雷达底部定位孔及螺钉孔示意图</p>
 
-**3. 支架刚度和强度要求：**
+**3. 支架刚度和强度要求**
 
 - 固定支架需有较好的刚性用于安装固定激光雷达，并在各种工况下保持激光雷达处于一个稳定的状态，因此要求激光雷达及其固定支架整体的一阶模态频率至少大于 $50 Hz$
 - 激光雷达在使用过程中会经受各种随机振动、机械冲击等工况。在这些工况下，支架需承受较大的负载，因此支架还需有足够的强度。支架材质建议使用铝合金（厚度 4 mm 以上）或镀锌钢板（厚度 2 mm 以上），同时在各个方向尽可能增加加强筋以提高其刚度和强度，尽量避免设计出现尖角或小于 0.3 mm 的圆角、缺口等易产生应力集中的结构，支架强度需要经过仿真校核
 
-**4. 散热要求：**
+**4. 散热要求**
 
 - 支架材料建议采用导热系数大于 $50 W/m \cdot K$ 的铝合金或者镀锌钢板等材料，尽量在支架上做一些散热鳍片，并合理的控制鳍片间距、高度和方向，尽量增大散热面积，方向上与空气对流方向一致，可以更有效散热
 - 激光雷达底座或顶盖部位，确保不被非金属材质包覆，以免影响整机散热，造成激光雷达温升过高
@@ -708,9 +706,7 @@ Airy 网络参数可配置，出厂默认采用固定 IP 和端口号模式，�
 </table>
 </div>
 
-用户使用产品时，需要把电脑的 IP 设置为与产品同一网段上，例如 192.168.1.x (x 的取值范围为 1～254)，子网掩码为 255.255.255.0
-
-未知产品网络配置信息，请连接产品并使用 Wireshark 抓取产品输出包进行分析。配置 IP 与连接方式如下：
+用户使用产品时，需要把电脑的 IP 设置为与产品同一网段上，例如 192.168.1.x (x 的取值范围为 1～254)，子网掩码为 255.255.255.0。未知产品网络配置信息，请连接产品并使用 Wireshark 抓取产品输出包进行分析。配置 IP 与连接方式如下：
 
 **1. 连接激光雷达**
 
@@ -719,18 +715,18 @@ Airy 网络参数可配置，出厂默认采用固定 IP 和端口号模式，�
 ![](../assets/airy/3.4-1.jpg){: .manual-img--xl }
 <p align="center" style="font-size: 0.9em; color: gray;">图9 雷达航插线连接示意图</p>
 
-1. 激光雷达通过航插头转连接接口
-2. PC 与航插线间通过 RJ45 网口接头进行连接
-3. 通电后，激光雷达即可正常工作
+- 激光雷达通过航插头转连接接口
+- PC 与航插线间通过 RJ45 网口接头进行连接
+- 通电后，激光雷达即可正常工作
 
 **2. 通过 Wireshark 抓包，解析 ARP 报文进行本地 IP 配置**
 
 ![](../assets/airy/3.4-2.jpg){: .manual-img--xl }
 <p align="center" style="font-size: 0.9em; color: gray;">图10 解析 ARP 报文</p>
 
-1. 如上步骤，激光雷达与 PC 完成连接后，启动 Wireshark（第三方网络解析工具），选择正确的网口，开始抓包
-2. 通过 Wireshark 的搜索框，输入 "arp" 进行搜索激光雷达与 PC 间的互相寻址报文，如图 10 所示
-3. Source 列中的 SutengIn 字样为激光雷达的信息源，提示 192.168.1.200 为 Source IP，即为激光雷达 IP，再请求访问 192.168.1.102，即为 PC IP
+- 如上步骤，激光雷达与 PC 完成连接后，启动 Wireshark（第三方网络解析工具），选择正确的网口，开始抓包
+- 通过 Wireshark 的搜索框，输入 "arp" 进行搜索激光雷达与 PC 间的互相寻址报文，如图 10 所示
+- Source 列中的 SutengIn 字样为激光雷达的信息源，提示 192.168.1.200 为 Source IP，即为激光雷达 IP，再请求访问 192.168.1.102，即为 PC IP
 
 **3. 配置 PC 的本地 IP**
 
@@ -1043,7 +1039,7 @@ Data block 中 148 bytes 的空间包括：2 bytes 的标志位，使用 0xffee 
   </tbody>
 </table>
 
-!!! tip "提示"
+!!! tip
     Distance 是 2 bytes，分辨率为 0.5 cm
 
 ![](../assets/airy/4.4.2.jpg){: .manual-img--xl }
@@ -1061,21 +1057,21 @@ Data block 中 148 bytes 的空间包括：2 bytes 的标志位，使用 0xffee 
 
 橙色框：Channel Data 1 反射强度值
 
-**数据包的距离值计算：**
+**数据包的距离值计算**
 
 1. 数据包里的距离值的十六进制数：0x01, 0x0D
 2. 将数据组成 16 bits，为 16 bits 无符号整型数据。表示为：0x010D
 3. 距离值转换为十进制数字：269，根据距离分辨率不同，进行计算
 4. 结果 $269 \times 0.5 cm = 134.5 cm = 1.345 m$
 
-**数据包的角度值计算：**
+**数据包的角度值计算**
 
 1. 数据包里的角度值得十六进制数：0x00，0x8B
 2. 将数据组成 16 bits，为 16 bits 无符号整型数据。表示为：0x008B
 3. 转换为十进制数字：139，将转化成十进制后的数据除以100
 4. 结果 $139^\circ / 100 = 1.39^\circ$
 
-**数据包的反射强度值计算：**
+**数据包的反射强度值计算**
 
 1. 数据包里的反射强度值得十六进制数：0x6E
 2. 转换为十进制数字：110
@@ -1629,152 +1625,18 @@ IMU 输出的为产品内部 IMU 的姿态信息，可用于客户产品外参�
 
 ## 附录 A Web 端操作
 
-### A.1 产品信息
-
-激光雷达 Web 端默认为产品信息页，如图 14 所示。
-
-![](../assets/airy/A.1.jpg){: .manual-img--xl }
-<p align="center" style="font-size: 0.9em; color: gray;">图14 Web 端首页信息</p>
-
-1. Top Board Firmware Version 为主板固件版本
-2. Bottom Board Firmware Version 为底板固件版本
-3. Software Version 为软件版本
-4. Motor Firmware Version 为电机版本
-5. S/N 为产品序列号
-6. Mac Address 为 MAC 地址
-7. Model 为产品名称
-
-### A.2 产品参数设定
-
-#### A.2.1 General Setting
-
-网页端 "General Setting" 栏为激光雷达基本参数设定页，在此处可更改 Device IP、端口号、回波模式及角度触发等功能设定，如图 15 所示。
-
-![](../assets/airy/A.2.1.jpg){: .manual-img--xl }
-<p align="center" style="font-size: 0.9em; color: gray;">图15 Web 端激光雷达设置信息</p>
-
-1. 支持单播（默认）/广播模式，将 Destination IP 设置为 255.255.255.255 则为广播模式，默认出厂为 192.168.1.102
-2. 可更改 MSOP 和 DIFOP 的数据端口，值范围 1025 ~ 65535
-3. 可下拉 "Return Mode" 选最强回波（默认），最近回波，最远回波
-4. 可下拉"Time Synchronization Source"选择 GPS、PTP-E2E、PTP-P2P、PTP-GPTP 和 PTP-E2E-L2 确定时间同步方式
-5. 可更改 PTP 的时间同步域（对应时间同步报文的 domainNumber 字段），值范围 0~127
-6. 可下拉 "Respond To PeerDelayRequest" 选择 OFF（默认）和 ON 确定是雷达作为 slave 是否响应其他节点的 peer delay request 请求消息
-7. 可下拉 "No Leap Second" 选择 OFF（默认）和 ON 确定是否响应 announce 报文的闰秒偏差设置
-8. 可更改设备因丢失授时 master 消息而导致退出时间同步状态的超时时间（默认 5s），值范围为 1~255 s
-9. 可更改设备由非同步状态切换到同步状态的与 master 之间的 offset 阈值（默认 1ms），值范围为 1~255 ms
-10. 可更改设备由同步状态切换到非同步状态的与 master 之间的 offset 阈值（默认 20ms），值范围为 1~255 ms
-11. 可下拉 "Operation Mode" 选择工作模式，分别为 Standby/High Performance（默认）二种工作模式，当选择 Standby 模式时，激光雷达电机和发射器停止工作
-12. 可更改设备 Phase lock 的角度，值范围为 0~360 Degree
-13. 可下拉 "GPS Baud Rate" 选择 GPS 波特率，分别为 9600（默认）、14400、19200、38400、43200、57600、76800、115200 八种选项
-14. 可下拉 "Imu Ctrl" 选择 OFF 和 ON（默认）确定是否开启对 IMU 功能的控制接口
-15. 可更改 IMU 的通信端口，值范围为 1025~65535
-16. 可下拉 "Imu Output Rate" 选择 25Hz/50Hz/100Hz/200Hz（默认）来更改 IMU 输出数据的消息输出频率
-17. 可下拉"Accel Range"选择 [-2g,2g]/[-4g,4g]（默认）/[-8g,8g]/[-16g,16g]来更改 IMU 加速度计的最大加速度范围
-18. 可下拉 "Gyro Range" 选择 [-250,250]dps/[-500,500]dps（默认）/[-1000,1000]dps/[-2000,2000]dps 来更改 IMU 陀螺仪量程范围
-19. 可下拉 "Restore Default" 选择 OFF 和 ON 来确认是否启用恢复默认设置功能
-
-#### A.2.2 Performance Setting
-
-网页端 "Performance Setting" 栏为激光雷达高级参数设定页，在此处可进行雷达的反射率表现、吸拖点滤除和雨雾检测等高级功能的设定，如图 16 所示。
-
-![](../assets/airy/A.2.2.jpg){: .manual-img--xl }
-<p align="center" style="font-size: 0.9em; color: gray;">图16 高级功能设定</p>
-
-1. 可下拉 "Reflectivity Enhancement" 选择 OFF（默认）和 ON 来确定是否开启反射率增强的功能
-2. 可下拉 "Trail Filter Level" 选择 1/2/3/4（默认）/5 来确认拖点滤除等级
-3. 可下拉 "Rain/Blockage Detection Distance" 选择 30cm（默认）/20cm/10cm 来确认雨天/遮挡检测距离
-4. 可下拉"Blockage Detection Sensitivity"选择 high（默认）/medium/low 来控制激光雷达对遮挡的敏感程度
-5. 可更改设备帧起始空洞角度偏移 Frame Start Angle，值范围为 0~360 Degree
-6. 可下拉 "Dead Zone 10cm Enable" 选择 On（默认）/Off 来选择是否打开盲区内的点云信息
-7. 可下拉 "Channel 81 85 89 93" 选择 On/Off（默认）来选择是否启用通道 81、85、89、93
-8. 可下拉 "Gap Filling Enable" 选择 On/Off（默认）来选择是否为每十帧 32 度的点云空洞进行信息弥补
-
-#### A.2.3 Angle Pulse Setting
-
-网页端 "Angle Pulse Setting"栏为激光雷达角度脉冲触发设定页，在此处可设定雷达的角度触发信号，如图 17 所示。
-
-![](../assets/airy/A.2.3.jpg){: .manual-img--xl }
-<p align="center" style="font-size: 0.9em; color: gray;">图17 角度脉冲设定</p>
-
-1. Trigger Mode：起始角模式有两种，模式1为起始脉宽增加25%，模式2为起始脉宽不增加（默认）
-2. Group：此栏为对应 SYNC OUT 组，Airy 内含 SYNC OUT1
-3. Pulse Trigger Switch: 开启/关闭触发功能，当 Pulse Trigger Switch 勾选 "ON" 开启后选项为可编辑状态，关闭时为灰色不可编辑状态
-4. Pulse Start Angle：可设置对应的起始角，输入值需为整数
-5. Pulse Width: 可设置对应的脉宽
-6. Pulse Step：可设置对应的步距，输入值需为浮点数，保留1位小数
-
-!!! tip "提示"
-    1. Device IP 和 Destination IP 需在同一网段，否则可能会导致无法正常连接
-    2. MSOP、DIFOP 和 IMU 端口号值的范围为 1025 ~ 65535，且 MSOP 端口、DIFOP 端口和 IMU 端口不可设置为相同的值
-    3. 更改完成后需点击"Save"进行保存，提示成功则表示设定生效
-
-### A.3 产品诊断/运行状态
-
-此页可实时查看激光雷达运行状态，包括电压、电流、实时转速、运行时长及温度等信息，如图 18 所示。
-
-![](../assets/airy/A.3.jpg){: .manual-img--xl }
-<p align="center" style="font-size: 0.9em; color: gray;">图18 Web 端运行状态/故障诊断</p>
-
-1. 用户可查看 Machine Temperature 获取当前产品运行温度
-2. 用户可查看 RPM 获取产品当前实时转速信息
-3. 用户可查看 Phase 获取产品当前旋转相位
-4. Laser Status 有"On"（默认）和"Off"两种状态，用户设置 Standby 模式时为"Off"
-5. 用户可查看 Time Sync Mode 获取激光雷达的时间同步模式
-6. 用户可查看 Time Sync Data 获取激光雷达的时间同步数据
-7. 用户可查看 PPP Status 获取 PPS 状态
-8. 用户可查看 GPRMC Status 获取 GPRMC 状态
-9. 用户可查看 Time Sync Status 获取当前时间同步状态，Lock 表示已成功锁定，Unlock 表示时间同步尚未成功
-10. 用户可查看 Startup Times 获取当前产品总启动次数，每断电重启后会累加一次
-11. 用户可查看 Elapsed time 获取产品总运行时间和产品在各温度下累计工作时间
-
-!!! tip "提示"
-    1. 本页刷新频率为 5 秒
-    2. 若产品电压/电流框变红时，请检查产品当前是否为 Standby 模式，若不是则检查产品是否正常工作
-
-### A.4 产品固件升级
-
-点击网页"System"，此页可对产品的 App、底板、主板固件进行升级。
-
-1. 请联系 RoboSense 获得升级固件。准备好待升级的固件后，点击"选择文件"，如图 19 所示：
-
-    ![](../assets/airy/A.4-1.jpg){: .manual-img--xl }
-    <p align="center" style="font-size: 0.9em; color: gray;">图19 点击选择文件</p>
-
-2. 选择对应待升级固件的文件夹，选中待升级固件后点击"打开"（路径请勿出现中文字符），如图 20 所示：
-
-    ![](../assets/airy/A.4-2.jpg){: .manual-img--xl }
-    <p align="center" style="font-size: 0.9em; color: gray;">图20 选择升级包所在路径的文件</p>
-
-3. 此时 web 界面会显示待升级固件文件名，选择对应的升级按钮则可升级对应固件，如图 21 所示：
-
-    ![](../assets/airy/A.4-3.jpg){: .manual-img--xl }
-    <p align="center" style="font-size: 0.9em; color: gray;">图21 升级文件选择完毕后界面</p>
-
-!!! tip "提示"
-    1. 升级包的格式为 Zip，web 的升级界面只支持上传 Zip 格式文件包
-    2. 升级包名称需符合如下要求方可正常升级，否则会报错
-    3. 主板升级文件：顺序逻辑必要后缀 ".bin"
-    4. 底板升级文件：顺序逻辑必要后缀 ".bit"
-    5. Web App 升级文件：顺序逻辑必要后缀 ".hs_fs"
+--8<-- "snippets/web-ui-operation.md"
 
 ## 附录 B ROS & ROS2 Package
 
-rslidar_sdk 是 ROS 平台下的驱动 SDK，请通过 github 上的 RoboSense 主页下载，或联系 RoboSense 获取。
-
-1. rslidar_sdk 依赖 rs_driver，后者是 RoboSense 的基本驱动。rs_driver 请从 github 平台下载
-2. 如使用环境为 ROS2，rslidar_sdk 还依赖 rslidar_msg，这是 msg 定义文件。msg 文件请从 github 平台下载
-3. 驱动 SDK 下载包内含丰富的使用指引，请在使用驱动 SDK 前，详细阅读文件内的 README 文件及 doc 文件夹下的文档
-
-!!! tip "提示"
-    1. SDK 获取地址：https://github.com/RoboSense-LiDAR/rsLiDAR_sdk
-    2. rs_driver 获取地址：https://github.com/RoboSense-LiDAR/rs_driver
-    3. msg 获取地址：https://github.com/RoboSense-LiDAR/rslidar_msg
+--8<-- "snippets/ros-ros2-package.md"
 
 ## 附录 C DIFOP 数据定义
 
 本附录内容补充章节 4.4.3 的 DIFOP 协议里各个信息定义的说明，便于用户对产品的使用和开发，涉及到计算部分，均采用大端模式，Value 代表对应 offset 字节换算后得出的十进制数值。
 
-### C.1 电机转速（MOT_SPD）
+### C.1 电机转速
+MOT_SPD
 
 <p class="manual-table-caption">表15 电机转速设置</p>
 

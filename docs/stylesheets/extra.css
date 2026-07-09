@@ -1291,21 +1291,29 @@
 
 /* 产品授时引脚定义表（双行表头，见 Airy 表3） */
 .md-typeset table.timing-pin-table {
-  width: max-content;
+  width: 100%;
   max-width: 100%;
   margin: 0 auto 1.25em;
+  table-layout: fixed;
 }
 
 .md-typeset table.timing-pin-table th:first-child,
 .md-typeset table.timing-pin-table tbody td:first-child {
   white-space: nowrap;
+  width: 7rem;
 }
 
 .md-typeset table.timing-pin-table tbody td:nth-child(2),
 .md-typeset table.timing-pin-table tbody td:nth-child(3) {
   text-align: left;
   line-height: 1.45;
-  min-width: 14rem;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.md-typeset .manual-table-scroll-wrap table.timing-pin-table {
+  min-width: 100%;
+  margin: 0;
 }
 
 /* 航插线接口规格表（见 Airy 表6） */
