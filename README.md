@@ -26,6 +26,50 @@ mkdocs serve
 
 浏览器打开终端提示的地址（含 `/product-manual/` 子路径）
 
+## 用户级 systemctl 常驻预览
+
+适合本机后台常驻 `mkdocs serve`，无需 root。先完成上一节的虚拟环境与依赖安装。
+
+创建 `~/.config/systemd/user/product-manual.service`：
+
+```ini
+[Unit]
+Description=RoboSense product-manual (MkDocs)
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/home/sti/Github/product-manual
+ExecStart=/home/sti/Github/product-manual/.venv/bin/mkdocs serve --dev-addr=0.0.0.0:8000
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=default.target
+```
+
+将路径中的用户名与仓库目录按本机实际路径修改后执行：
+
+```bash
+systemctl --user daemon-reload
+systemctl --user enable --now product-manual
+systemctl --user status product-manual
+```
+
+常用命令：
+
+```bash
+systemctl --user restart product-manual
+systemctl --user stop product-manual
+journalctl --user -u product-manual -f
+```
+
+用户级服务默认在未登录时不运行。若需开机无登录也启动：
+
+```bash
+loginctl enable-linger $USER
+```
+
 ## 添加文档
 
 1. 在 `docs/zh/`、`docs/en/` 下各新增同名 `.md`（如 `EM4.md`）
