@@ -1911,7 +1911,7 @@ This chapter lists some common problems encountered during the use of the produc
 
 ## 7 After sales
 
---8<-- "snippets/after-sales.md"
+--8<-- "snippets/after-sales-en.md"
 
 ## Appendix A Definition of TE connector pins
 
