@@ -8,7 +8,8 @@
 
 ## 2 产品描述
 
-!!! info "以下内容描述 EMX B0 样机的状态和功能，后续新版本样机推出后将同步更新产品手册至最新状态。"
+!!! info ""
+    以下内容描述 EMX B0 样机的状态和功能，后续新版本样机推出后将同步更新产品手册至最新状态。
 
 ### 2.1 产品概要
 
@@ -113,6 +114,14 @@ EMX 结构示意如图 1 所示，坐标原点位置如图 2 所示。
     </tr>
   </tbody>
 </table>
+
+<div class="spec-footnotes">
+
+<p><sup>1</sup> The test is conducted using a 10% NIST diffuse reflectance target. The results may be affected by environmental factors, including but not limited to ambient temperature, light intensity, etc.</p>
+
+<p><sup>2</sup> The test is conducted using a 90% NIST diffuse reflectance target. The results may be affected by environmental factors, including but not limited to ambient temperature, target distance, etc.</p>
+
+</div>
 
 ## 3 产品安装
 
@@ -270,34 +279,34 @@ EMX 网络参数可配置, 出厂默认采用固定 IP 和端口号模式, 详�
 
 未知产品网络配置信息，请连接产品并使用 Wireshark 抓取产品输出包进行分析。配置 IP 与连接方式如下。
 
-1) 连接激光雷达
+1. 连接激光雷达
 
-连接方式如图 6 所示。
+    连接方式如图 6 所示。
 
-- 激光雷达与接口盒间通过车载以太网电源线束进行连接;
-- PC 与接口盒间使用千兆工业以太网通过 RJ45 网口接头进行连接;
-- 通电后, 正常工作情况下, 激光雷达的接口盒的绿色指示灯会常亮, 指示灯位置详情参见图 6。
+    - 激光雷达与接口盒间通过车载以太网电源线束进行连接;
+    - PC 与接口盒间使用千兆工业以太网通过 RJ45 网口接头进行连接;
+    - 通电后, 正常工作情况下, 激光雷达的接口盒的绿色指示灯会常亮, 指示灯位置详情参见图 6。
 
-![](../assets/emx/3.3-1.jpg){: .manual-img--xl }
-<p align="center" style="font-size: 0.9em; color: gray;">图6 接口盒连接示意图</p>
+    ![](../assets/emx/3.3-1.jpg){: .manual-img--xl }
+    <p align="center" style="font-size: 0.9em; color: gray;">图6 接口盒连接示意图</p>
 
-2) 通过 Wireshark 抓包，解析 ARP 报文进行本地 IP 配置
+2. 通过 Wireshark 抓包，解析 ARP 报文进行本地 IP 配置
 
-- 如上步骤，激光雷达与 PC 完成连接后，启动 Wireshark（第三方网络解析工具），选择正确的网口，开始抓包；
-- 通过 Wireshark 的搜索框，输入 “ARP” 进行搜索激光雷达与 PC 间的互相寻址报文，如图 7 所示；
+    - 如上步骤，激光雷达与 PC 完成连接后，启动 Wireshark（第三方网络解析工具），选择正确的网口，开始抓包；
+    - 通过 Wireshark 的搜索框，输入 “ARP” 进行搜索激光雷达与 PC 间的互相寻址报文，如图 7 所示；
 
-![](../assets/emx/3.3-2.jpg){: .manual-img--xl }
-<p align="center" style="font-size: 0.9em; color: gray;">图7 解析 ARP 报文</p>
+    ![](../assets/emx/3.3-2.jpg){: .manual-img--xl }
+    <p align="center" style="font-size: 0.9em; color: gray;">图7 解析 ARP 报文</p>
 
-- 如图 7 所示，Source 列中的 SutengIn 字样为激光雷达的信息源，提示 192.168.1.200 为 Source IP，即为激光雷达 IP，再请求访问 192.168.1.102，即为 PC IP。如若本地 IP 非请求访问的 IP，则需配置 PC 的本地 IP 为 192.168.1.102，详情操作见步骤 3)；如若可以正常访问，则跳转至步骤 4)。
+    - 如图 7 所示，Source 列中的 SutengIn 字样为激光雷达的信息源，提示 192.168.1.200 为 Source IP，即为激光雷达 IP，再请求访问 192.168.1.102，即为 PC IP。如若本地 IP 非请求访问的 IP，则需配置 PC 的本地 IP 为 192.168.1.102，详情操作见步骤 3；如若可以正常访问，则跳转至步骤 4。
 
-3) 配置 PC 的本地 IP
+3. 配置 PC 的本地 IP
 
-- 在控制面板中，通过 “网络与 Internet” 进入 “网络与共享中心”，在 “查看活动网络” 内容中，点击对应的以太网连接，进入对应的 “以太网状态”，点击其中的 “属性” 设置；
-- 双击 Internet 协议版本 4（TCP/IPv4），进入 IP 信息设置，使用静态 IP 进行配置；
-- 将本地 IP 地址设置为 192.168.1.102，子网掩码 255.255.255.0，点击 “确认”，完成 PC 的静态 IP 设置。
+    - 在控制面板中，通过 “网络与 Internet” 进入 “网络与共享中心”，在 “查看活动网络” 内容中，点击对应的以太网连接，进入对应的 “以太网状态”，点击其中的 “属性” 设置；
+    - 双击 Internet 协议版本 4（TCP/IPv4），进入 IP 信息设置，使用静态 IP 进行配置；
+    - 将本地 IP 地址设置为 192.168.1.102，子网掩码 255.255.255.0，点击 “确认”，完成 PC 的静态 IP 设置。
 
-4) 连接完成
+4. 连接完成
 
 !!! info "提示说明"
     1. 时间同步模块（PTP&gPTP）非出厂标配产品，如需使用相关功能，请自行购买，按照图6方式连接即可。
@@ -328,25 +337,16 @@ RSView 将 EMX 得到距离测量值显示为一个点。它能够支持多种�
 
 RSView 包含以下功能:
 
-1) 通过以太网实时显示数据;
-
-2) 将实时数据记录保存为 PCAP 文件;
-
-3) 从记录的 PCAP 文件中回放;
-
-4) 不同类型可视化模式，例如距离、时间、水平角度等等；
-
-5) 用表格显示点的数据;
-
-6) 将点云数据导出为 CSV 格式文件;
-
-7) 测量距离工具;
-
-8) 将回放数据的连续多帧同时显示;
-
-9) 显示或者隐藏 EMX 中个别线束（通道）；
-
-10) 裁剪显示。
+1. 通过以太网实时显示数据
+2. 将实时数据记录保存为 PCAP 文件
+3. 从记录的 PCAP 文件中回放
+4. 不同类型可视化模式，例如距离、时间、水平角度等等
+5. 用表格显示点的数据
+6. 将点云数据导出为 CSV 格式文件
+7. 测量距离工具
+8. 将回放数据的连续多帧同时显示
+9. 显示或者隐藏 EMX 中个别线束（通道）
+10. 裁剪显示
 
 #### 4.2.2 安装 RSView
 
@@ -369,7 +369,7 @@ EMX 与电脑之间的通信采用以太网介质，使用 UDP 协议，和电�
 | Main data Stream Output Protocol | MSOP | 扫描数据输出 | UDP | 812 bytes |
 | Device Information Output Protocol | DIFOP | 产品信息输出 | UDP | 256 bytes |
 
-!!! info "提示说明"
+!!! info ""
     1. 产品手册 4.3.2 节皆为对协议中的有效载荷（812 bytes）部分进行描述和定义；
     2. 主数据流输出协议 MSOP，将激光雷达扫描出来的距离，角度，反射强度等信息封装成包输出；
     3. 产品信息输出协议 DIFOP，将激光雷达当前状态的各种配置信息输出。
@@ -550,7 +550,7 @@ DIFOP 是为了将设备序列号(S/N)、固件版本信息、上位机驱动兼
 
 一个完整的 DIFOP Packet 的数据格式结构为帧头、数据区。每个数据包共 256bytes。 数据包的基本结构如下表所示。
 
-<p class="manual-table-caption">表8 DIFOP1 包数据包定义</p>
+<p class="manual-table-caption">表8 DIFOP 包数据包定义</p>
 
 <div class="manual-table-scroll-wrap">
 <table class="packet-def-table msop-data-table msop-data-table--auto-label-cols">
@@ -567,7 +567,7 @@ DIFOP 是为了将设备序列号(S/N)、固件版本信息、上位机驱动兼
     <tr>
       <th>字段</th>
       <th>Offset</th>
-      <th>长度（byte）</th>
+      <th>Byte</th>
       <th>定义说明</th>
     </tr>
   </thead>
@@ -809,13 +809,12 @@ DIFOP 是为了将设备序列号(S/N)、固件版本信息、上位机驱动兼
       <td>FaultLevel</td>
       <td>233</td>
       <td>1</td>
-      <td class="msop-content">0x00: No fault<br>0x01: FL1</td>
-    </tr>
-    <tr>
-      <td></td>
-      <td></td>
-      <td></td>
-      <td class="msop-content">0x02: FL2<br>0x03: FL3</td>
+      <td class="msop-content">
+        0x00: No fault<br>
+        0x01: FL1<br>
+        0x02: FL2<br>
+        0x03: FL3
+      </td>
     </tr>
     <tr>
       <td>FaultID</td>
@@ -845,8 +844,6 @@ DIFOP 是为了将设备序列号(S/N)、固件版本信息、上位机驱动兼
 </table>
 </div>
 
-<p class="manual-table-caption">表9 DIFOP2 包数据包定义</p>
-
 <div class="manual-table-scroll-wrap">
 <table class="packet-def-table msop-data-table msop-data-table--auto-label-cols">
   <colgroup>
@@ -862,7 +859,7 @@ DIFOP 是为了将设备序列号(S/N)、固件版本信息、上位机驱动兼
     <tr>
       <th>字段</th>
       <th>Offset</th>
-      <th>长度（byte）</th>
+      <th>Byte</th>
       <th>定义说明</th>
     </tr>
   </thead>
@@ -1028,9 +1025,6 @@ DIFOP 是为了将设备序列号(S/N)、固件版本信息、上位机驱动兼
     <col class="connector-col-model" />
   </colgroup>
   <thead>
-    <tr>
-      <th colspan="3">接插件引脚定义</th>
-    </tr>
     <tr>
       <th>pin号</th>
       <th>引脚定义</th>
